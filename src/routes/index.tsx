@@ -52,6 +52,7 @@ function Index() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   return (
     <main className="font-body text-ink antialiased">
+      <AvailabilityCalendar open={calendarOpen} onClose={() => setCalendarOpen(false)} />
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink md:min-h-[92vh]">
         <div className="absolute inset-0 hidden overflow-hidden md:block">
@@ -163,6 +164,8 @@ function Index() {
             <button
               type="button"
               onClick={() => setCalendarOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={calendarOpen}
               className="inline-flex items-center gap-2 rounded-full border border-cream/60 px-7 py-3 font-body text-sm font-medium text-cream transition-colors hover:bg-cream/10"
             >
               Calendar

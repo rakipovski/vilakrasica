@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const MONTHS = [
@@ -38,15 +39,6 @@ export function AvailabilityCalendar({
     month: today.getMonth(),
   });
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
-
   if (!open) return null;
 
   const { year, month } = view;
@@ -75,17 +67,9 @@ export function AvailabilityCalendar({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Availability calendar"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-sm rounded-2xl bg-cream p-5 shadow-2xl ring-1 ring-ink/10"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Dialog open={open} onOpenChange={(value) => { if (!value) onClose(); }}>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-sm gap-0 rounded-2xl border-ink/10 bg-cream p-5 text-ink shadow-2xl">
+        <DialogTitle className="mb-4 pr-6 font-display text-xl">Availability calendar</DialogTitle>
         <div className="flex items-center justify-between">
           <button
             type="button"
@@ -161,10 +145,10 @@ export function AvailabilityCalendar({
           )}
         </div>
 
-        <p className="mt-4 text-center font-body text-xs leading-relaxed text-ink/60">
-          For live availability and prices, send us a message — we reply
-          quickly with free dates.
-        </p>
+        <DialogDescription className="mt-4 text-center font-body text-xs leading-relaxed text-ink/60">
+          Availability is not connected yet. Dates shown do not indicate availability.
+          Please contact us to confirm your stay.
+        </DialogDescription>
         <a
           href="https://wa.me/385917307118?text=Hi%2C%20I%27m%20interested%20in%20Villa%20Krasica%20availability."
           target="_blank"
@@ -173,14 +157,7 @@ export function AvailabilityCalendar({
         >
           Ask about your dates
         </a>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-2 block w-full rounded-full px-5 py-2 text-center font-body text-sm text-ink/60 transition-colors hover:text-ink"
-        >
-          Close
-        </button>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
