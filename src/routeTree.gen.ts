@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as InformationRouteImport } from './routes/information'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiAvailabilityRouteImport } from './routes/api/availability'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAvailabilityRoute = ApiAvailabilityRouteImport.update({
+  id: '/api/availability',
+  path: '/api/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/information': typeof InformationRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/availability': typeof ApiAvailabilityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/information': typeof InformationRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/availability': typeof ApiAvailabilityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,14 +70,33 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/information': typeof InformationRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/availability': typeof ApiAvailabilityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/gallery' | '/information' | '/reset-password'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/gallery'
+    | '/information'
+    | '/reset-password'
+    | '/api/availability'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/gallery' | '/information' | '/reset-password'
+  to:
+    | '/'
+    | '/auth'
+    | '/gallery'
+    | '/information'
+    | '/reset-password'
+    | '/api/availability'
   id:
-    '__root__' | '/' | '/auth' | '/gallery' | '/information' | '/reset-password'
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/gallery'
+    | '/information'
+    | '/reset-password'
+    | '/api/availability'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,6 +105,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   InformationRoute: typeof InformationRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiAvailabilityRoute: typeof ApiAvailabilityRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/availability': {
+      id: '/api/availability'
+      path: '/api/availability'
+      fullPath: '/api/availability'
+      preLoaderRoute: typeof ApiAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -126,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   InformationRoute: InformationRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiAvailabilityRoute: ApiAvailabilityRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

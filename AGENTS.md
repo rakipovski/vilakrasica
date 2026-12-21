@@ -13,3 +13,4 @@
 - Keep villa content public and manage session UI through a single root AuthProvider subscription; authentication does not restrict browsing.
 - Return OAuth to the public /auth page and use the public /reset-password route for recovery; redirects must use the current origin.
 - Site images are local imports from src/assets (no Lovable asset pointers) because the site is also hosted on Netlify.
+- Read the Booking iCal feed server-side from BOOKING_ICAL_URL and expose only date ranges; never publish the feed URL or guest details. DTEND is exclusive so checkout does not block that night's availability.

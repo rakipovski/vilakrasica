@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { isDateBlocked, type BlockedRange } from "@/lib/availability";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
@@ -38,6 +40,20 @@ export function AvailabilityCalendar({
     year: today.getFullYear(),
     month: today.getMonth(),
   });
+  const { data, isFetching, isError, refetch } = useQuery<{ ranges: BlockedRange[]; checkedAt: string }>({
+    queryKey: ["villa-availability"],
+    enabled: open,
+    queryFn: async () => {
+      const response = await fetch("/api/availability");
+      if (!response.ok) throw new Error("Availability unavailable");
+      return response.json();
+    },
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: open ? 5 * 60 * 1000 : false,
+    retry: 1,
+  });
+  const availableData = isError ? undefined : data;
+  const dateKey = (day: number) => `${view.year}-${String(view.month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
   if (!open) return null;
 
@@ -131,12 +147,16 @@ export function AvailabilityCalendar({
             ) : (
               <span
                 key={day}
+                aria-label={`${dateKey(day)}: ${isPast(day) ? "Past date" : availableData ? isDateBlocked(dateKey(day), availableData.ranges) ? "Unavailable" : "Available — confirm with host" : "Availability unknown"}`}
                 className={`flex aspect-square items-center justify-center rounded-full font-body text-sm ${
-                  isToday(day)
-                    ? "bg-terra font-semibold text-cream"
-                    : isPast(day)
+                  isPast(day)
                       ? "text-ink/30"
-                      : "text-ink"
+                      : availableData && isDateBlocked(dateKey(day), availableData.ranges)
+                        ? "bg-terra text-cream line-through"
+                        : availableData
+                          ? "bg-ink/5 text-ink"
+                          : "text-ink/50"
+                } ${isToday(day) ? "ring-1 ring-terra font-semibold" : ""
                 }`}
               >
                 {day}
@@ -146,9 +166,17 @@ export function AvailabilityCalendar({
         </div>
 
         <DialogDescription className="mt-4 text-center font-body text-xs leading-relaxed text-ink/60">
-          Availability is not connected yet. Dates shown do not indicate availability.
-          Please contact us to confirm your stay.
+          {isError ? "Availability is temporarily unavailable. Please contact us to confirm your dates."
+            : !availableData ? "Loading Booking.com availability…"
+            : "Availability from Booking.com. Please confirm dates and prices with us before booking."}
         </DialogDescription>
+        {availableData && <div className="mt-3 flex justify-center gap-4 font-body text-xs text-ink/70">
+          <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-ink/5 ring-1 ring-ink/20" />Available</span>
+          <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-terra" />Unavailable</span>
+        </div>}
+        <button type="button" disabled={isFetching} onClick={() => { void refetch(); }} className="mt-3 text-center font-body text-xs text-terra disabled:opacity-50">
+          {isFetching ? "Checking availability…" : "Refresh availability"}
+        </button>
         <a
           href="https://wa.me/385917307118?text=Hi%2C%20I%27m%20interested%20in%20Villa%20Krasica%20availability."
           target="_blank"

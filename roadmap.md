@@ -5,4 +5,4 @@
 
 # Availability calendar
 - [x] Add Calendar beside Book now with a small, navigable calendar and an explicit unconnected status.
-- [ ] Import availability from Booking (owner's choice): waiting for the owner's Booking export iCal link. Keep the feed private and display only date availability, not guest details.
+- [ ] Import and verify Booking availability using the securely stored export link; expose only dates and clearly show loading/failure states.
