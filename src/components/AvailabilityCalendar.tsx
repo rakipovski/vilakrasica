@@ -147,18 +147,23 @@ export function AvailabilityCalendar({
             ) : (
               <span
                 key={day}
-                aria-label={`${dateKey(day)}: ${isPast(day) ? "Past date" : availableData ? isDateBlocked(dateKey(day), availableData.ranges) ? "Unavailable" : "Available — confirm with host" : "Availability unknown"}`}
-                className={`flex aspect-square items-center justify-center rounded-full font-body text-sm ${
-                  isPast(day)
-                      ? "text-ink/30"
-                      : availableData && isDateBlocked(dateKey(day), availableData.ranges)
-                        ? "bg-terra text-cream line-through"
+                aria-label={`${dateKey(day)}: ${availableData && isDateBlocked(dateKey(day), availableData.ranges) ? "Unavailable" : isPast(day) ? "Past date" : availableData ? "Available — confirm with host" : "Availability unknown"}`}
+                className={`relative flex aspect-square items-center justify-center rounded-full font-body text-sm ${
+                  availableData && isDateBlocked(dateKey(day), availableData.ranges)
+                        ? "bg-terra font-semibold text-cream line-through decoration-2"
+                      : isPast(day)
+                        ? "text-ink/30"
                         : availableData
                           ? "bg-ink/5 text-ink"
                           : "text-ink/50"
                 } ${isToday(day) ? "ring-1 ring-terra font-semibold" : ""
                 }`}
               >
+                {availableData && isDateBlocked(dateKey(day), availableData.ranges) && (
+                  <svg aria-hidden="true" className="pointer-events-none absolute inset-1 h-[calc(100%-0.5rem)] w-[calc(100%-0.5rem)] text-cream/55" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                    <path d="M8 8L32 32M32 8L8 32" />
+                  </svg>
+                )}
                 {day}
               </span>
             ),
@@ -172,7 +177,7 @@ export function AvailabilityCalendar({
         </DialogDescription>
         {availableData && <div className="mt-3 flex justify-center gap-4 font-body text-xs text-ink/70">
           <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-ink/5 ring-1 ring-ink/20" />Available</span>
-          <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-terra" />Unavailable</span>
+          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="flex size-4 items-center justify-center rounded-full bg-terra text-xs text-cream">×</span>Unavailable</span>
         </div>}
         <button type="button" disabled={isFetching} onClick={() => { void refetch(); }} className="mt-3 text-center font-body text-xs text-terra disabled:opacity-50">
           {isFetching ? "Checking availability…" : "Refresh availability"}
