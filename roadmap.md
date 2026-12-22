@@ -5,4 +5,5 @@
 
 # Availability calendar
 - [x] Add Calendar beside Book now with a small, navigable calendar and an explicit unconnected status.
-- [ ] Import and verify Booking availability using the securely stored export link; expose only dates and clearly show loading/failure states.
+- [x] Import Booking availability from the securely stored export link. Verified four blocked ranges, a real blocked date in the calendar, date-only public responses, and failure UI; all five date/privacy tests pass.
+- [ ] Netlify deployment: owner must add BOOKING_ICAL_URL with their export link to Netlify environment variables and redeploy; Lovable Cloud secrets do not automatically transfer to Netlify. The site must retain its server runtime for /api/availability.
